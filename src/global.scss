@@ -1,0 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+:root { color-scheme: dark; font-family: "Lato", sans-serif; background: #242424; color: #eee; --accent: #fa4f02; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; padding: 8px 12px; border: 1px solid #555; border-radius: 6px; }
+button { cursor: pointer; background: transparent; color: inherit; }
+button:disabled { opacity: .4; cursor: default; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+header nav, aside { display: flex; gap: 6px; }
+header nav a, aside a { padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+header nav a:hover, aside a:hover, a.active { background: var(--accent); }
+.search { display: flex; flex-wrap: wrap; gap: 4px; }
+.search input { flex: 1; min-width: 0; }
+.search small { width: 100%; color: #ff8a65; }
+.layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; padding: 0 16px 24px; }
+aside { flex-direction: column; align-self: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 45%), 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 6px; }
+.card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; }
+.pages { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 24px; }
+.movie { max-width: 900px; margin: auto; }
+.info { display: flex; gap: 20px; }
+.info img { width: min(300px, 40%); align-self: start; border-radius: 8px; }
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; margin-top: 16px; }
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  aside { flex-direction: row; overflow-x: auto; padding-bottom: 8px; }
+  .search { width: 100%; }
+  .info { flex-direction: column; }
+  .info img { width: min(300px, 100%); align-self: center; }
+}
